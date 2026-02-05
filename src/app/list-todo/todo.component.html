@@ -1,0 +1,14 @@
+<h2> Danh sách công việc </h2>
+<input #todoInput (keyup.enter)="addNewTodo($event)" placeholder="Nhập công việc rồi ấn Enter">
+<ul>
+  @for (item of store.todos(); track item.id) {
+    <li>
+      <input type = "checkbox"
+      [checked]="item.completed"
+      (change)="store.toggleTodo(item.id)">
+
+      <span [style.textDecoration]="item.completed ? 'line-through' : 'none'"> {{item.title}}</span>
+      <button (click)="store.removeTodo(item.id)"> Xóa </button>
+    </li>
+  }
+</ul>
